@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IT Altyapı Eğitim Platformu</title>
+
+    <!-- PWA & iOS -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="IT Eğitim">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Ana Sayfa -->
+    <div id="home-page" class="page active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">🎓 Profesyonel IT Eğitimi</div>
+                <h1>IT Altyapı<br><span class="gradient-text">Eğitim Platformu</span></h1>
+                <p class="hero-description">
+                    Güvenlik duvarları, Windows Server, Active Directory ve Group Policy konularında
+                    kapsamlı eğitim. İşyerinizde ihtiyaç duyacağınız tüm bilgiler tek platformda.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Modül</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">70+</span>
+                        <span class="stat-label">Slayt</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">48</span>
+                        <span class="stat-label">Quiz Sorusu</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <span class="card-icon">🔥</span>
+                    <span>Firewall</span>
+                </div>
+                <div class="floating-card card-2">
+                    <span class="card-icon">🖥️</span>
+                    <span>Windows Server</span>
+                </div>
+                <div class="floating-card card-3">
+                    <span class="card-icon">👥</span>
+                    <span>Active Directory</span>
+                </div>
+                <div class="floating-card card-4">
+                    <span class="card-icon">📋</span>
+                    <span>Group Policy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modül Kartları -->
+        <section class="modules-section">
+            <h2 class="section-title">Eğitim Modülleri</h2>
+            <p class="section-subtitle">Öğrenmek istediğiniz konuyu seçin</p>
+
+            <div class="modules-grid">
+                <!-- Güvenlik Duvarları -->
+                <div class="module-card" onclick="openModule('firewall')">
+                    <div class="module-icon-wrapper firewall-gradient">
+                        <span class="module-icon">🔥</span>
+                    </div>
+                    <div class="module-content">
+                        <h3>Güvenlik Duvarları</h3>
+                        <p>Sophos, Fortinet, FortiGate yapılandırma ve yönetimi</p>
+                        <div class="module-tags">
+                            <span class="tag">Sophos</span>
+                            <span class="tag">Fortinet</span>
+                            <span class="tag">FortiGate</span>
+                        </div>
+                        <div class="module-meta">
+                            <span>📚 15 Slayt</span>
+                            <span>🧪 10 Quiz</span>
+                        </div>
+                    </div>
+                    <div class="module-arrow">→</div>
+                    <div class="progress-bar" id="firewall-progress"></div>
+                </div>
+
+                <!-- Windows Server -->
+                <div class="module-card" onclick="openModule('windows')">
+                    <div class="module-icon-wrapper windows-gradient">
+                        <span class="module-icon">🖥️</span>
+                    </div>
+                    <div class="module-content">
+                        <h3>Windows Sunucu Servisleri</h3>
+                        <p>DNS, DHCP, IIS, File Server ve Print Services</p>
+                        <div class="module-tags">
+                            <span class="tag">DNS</span>
+                            <span class="tag">DHCP</span>
+                            <span class="tag">IIS</span>
+                            <span class="tag">File Server</span>
+                        </div>
+                        <div class="module-meta">
+                            <span>📚 18 Slayt</span>
+                            <span>🧪 12 Quiz</span>
+                        </div>
+                    </div>
+                    <div class="module-arrow">→</div>
+                    <div class="progress-bar" id="windows-progress"></div>
+                </div>
+
+                <!-- Active Directory -->
+                <div class="module-card" onclick="openModule('ad')">
+                    <div class="module-icon-wrapper ad-gradient">
+                        <span class="module-icon">👥</span>
+                    </div>
+                    <div class="module-content">
+                        <h3>Active Directory</h3>
+                        <p>Domain yapısı, kullanıcı ve grup yönetimi, OU'lar</p>
+                        <div class="module-tags">
+                            <span class="tag">Domain</span>
+                            <span class="tag">Users</span>
+                            <span class="tag">Groups</span>
+                            <span class="tag">OU</span>
+                        </div>
+                        <div class="module-meta">
+                            <span>📚 16 Slayt</span>
+                            <span>🧪 10 Quiz</span>
+                        </div>
+                    </div>
+                    <div class="module-arrow">→</div>
+                    <div class="progress-bar" id="ad-progress"></div>
+                </div>
+
+                <!-- Group Policy -->
+                <div class="module-card" onclick="openModule('gpo')">
+                    <div class="module-icon-wrapper gpo-gradient">
+                        <span class="module-icon">📋</span>
+                    </div>
+                    <div class="module-content">
+                        <h3>Group Policy (GPO)</h3>
+                        <p>GPO oluşturma, uygulama ve yönetim teknikleri</p>
+                        <div class="module-tags">
+                            <span class="tag">GPO</span>
+                            <span class="tag">Policies</span>
+                            <span class="tag">Templates</span>
+                        </div>
+                        <div class="module-meta">
+                            <span>📚 14 Slayt</span>
+                            <span>🧪 8 Quiz</span>
+                        </div>
+                    </div>
+                    <div class="module-arrow">→</div>
+                    <div class="progress-bar" id="gpo-progress"></div>
+                </div>
+
+                <!-- Ekstra Bilgiler -->
+                <div class="module-card" onclick="openModule('extras')">
+                    <div class="module-icon-wrapper extras-gradient">
+                        <span class="module-icon">💡</span>
+                    </div>
+                    <div class="module-content">
+                        <h3>Ekstra Bilgiler & İpuçları</h3>
+                        <p>Portlar, şifreler, komutlar ve faydalı kaynaklar</p>
+                        <div class="module-tags">
+                            <span class="tag">Portlar</span>
+                            <span class="tag">Şifreler</span>
+                            <span class="tag">Komutlar</span>
+                            <span class="tag">Subnet</span>
+                        </div>
+                        <div class="module-meta">
+                            <span>📚 10 Slayt</span>
+                            <span>🧪 8 Quiz</span>
+                        </div>
+                    </div>
+                    <div class="module-arrow">→</div>
+                    <div class="progress-bar" id="extras-progress"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İlerleme Özeti -->
+        <section class="progress-section">
+            <div class="progress-card">
+                <h3>📊 Toplam İlerlemeniz</h3>
+                <div class="overall-progress">
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="progress-bg" cx="50" cy="50" r="45" />
+                            <circle class="progress-fill" cx="50" cy="50" r="45" id="overall-progress-ring" />
+                        </svg>
+                        <span class="progress-percentage" id="overall-percentage">0%</span>
+                    </div>
+                    <div class="progress-details">
+                        <div class="progress-item">
+                            <span class="dot firewall"></span>
+                            <span>Güvenlik Duvarları</span>
+                            <span class="progress-value" id="firewall-pct">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="dot windows"></span>
+                            <span>Windows Server</span>
+                            <span class="progress-value" id="windows-pct">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="dot ad"></span>
+                            <span>Active Directory</span>
+                            <span class="progress-value" id="ad-pct">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="dot gpo"></span>
+                            <span>Group Policy</span>
+                            <span class="progress-value" id="gpo-pct">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="dot extras"></span>
+                            <span>Ekstra Bilgiler</span>
+                            <span class="progress-value" id="extras-pct">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Slayt Sayfası -->
+    <div id="slide-page" class="page">
+        <header class="slide-header">
+            <button class="back-btn" onclick="goHome()">
+                <span>←</span> Ana Sayfa
+            </button>
+            <div class="module-title-header">
+                <span class="module-badge" id="current-module-badge"></span>
+                <h2 id="current-module-title"></h2>
+            </div>
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">15</span>
+            </div>
+        </header>
+
+        <main class="slide-container">
+            <button class="nav-btn prev-btn" onclick="prevSlide()">‹</button>
+
+            <div class="slide-content" id="slide-content">
+                <!-- Slayt içeriği buraya gelecek -->
+            </div>
+
+            <button class="nav-btn next-btn" onclick="nextSlide()">›</button>
+        </main>
+
+        <footer class="slide-footer">
+            <div class="slide-progress-bar">
+                <div class="slide-progress-fill" id="slide-progress-fill"></div>
+            </div>
+            <div class="slide-actions">
+                <button class="action-btn" onclick="toggleNotes()">
+                    📝 Notlar
+                </button>
+                <button class="action-btn quiz-btn" onclick="startQuiz()">
+                    🧪 Quiz'e Geç
+                </button>
+            </div>
+        </footer>
+
+        <!-- Notlar Paneli -->
+        <div class="notes-panel" id="notes-panel">
+            <div class="notes-header">
+                <h3>📝 Kişisel Notlarınız</h3>
+                <button onclick="toggleNotes()">✕</button>
+            </div>
+            <textarea id="user-notes" placeholder="Bu slayt için notlarınızı buraya yazabilirsiniz..."></textarea>
+            <button class="save-notes-btn" onclick="saveNotes()">💾 Notları Kaydet</button>
+        </div>
+    </div>
+
+    <!-- Quiz Sayfası -->
+    <div id="quiz-page" class="page">
+        <header class="quiz-header">
+            <button class="back-btn" onclick="backToSlides()">
+                <span>←</span> Slaytlara Dön
+            </button>
+            <div class="quiz-info">
+                <h2>🧪 Quiz</h2>
+                <span id="quiz-module-name"></span>
+            </div>
+            <div class="quiz-counter">
+                Soru <span id="current-question">1</span> / <span id="total-questions">10</span>
+            </div>
+        </header>
+
+        <main class="quiz-container">
+            <div class="quiz-card" id="quiz-card">
+                <div class="question-number" id="question-number">Soru 1</div>
+                <h3 class="question-text" id="question-text"></h3>
+                <div class="options-list" id="options-list">
+                    <!-- Seçenekler buraya gelecek -->
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </main>
+
+        <footer class="quiz-footer">
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+            <button class="next-question-btn" id="next-question-btn" onclick="nextQuestion()" disabled>
+                Sonraki Soru →
+            </button>
+        </footer>
+    </div>
+
+    <!-- Quiz Sonuç Sayfası -->
+    <div id="result-page" class="page">
+        <div class="result-container">
+            <div class="result-icon" id="result-icon">🎉</div>
+            <h2 id="result-title">Tebrikler!</h2>
+            <p id="result-message">Quiz'i tamamladınız</p>
+            <div class="result-score">
+                <div class="score-circle">
+                    <span id="score-value">8</span>
+                    <span class="score-total">/ 10</span>
+                </div>
+                <span class="score-label">Doğru Cevap</span>
+            </div>
+            <div class="result-stats">
+                <div class="stat">
+                    <span class="stat-icon">✅</span>
+                    <span id="correct-count">8</span>
+                    <span>Doğru</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">❌</span>
+                    <span id="wrong-count">2</span>
+                    <span>Yanlış</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">📊</span>
+                    <span id="percentage-score">80%</span>
+                    <span>Başarı</span>
+                </div>
+            </div>
+            <div class="result-actions">
+                <button class="retry-btn" onclick="retryQuiz()">🔄 Tekrar Dene</button>
+                <button class="home-btn" onclick="goHome()">🏠 Ana Sayfa</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="data-windows.js"></script>
+    <script src="data-ad.js"></script>
+    <script src="data-gpo.js"></script>
+    <script src="data-extras.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Service Worker kaydı
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('SW registered'))
+                .catch(err => console.log('SW failed:', err));
+        }
+    </script>
+</body>
+
+</html>
